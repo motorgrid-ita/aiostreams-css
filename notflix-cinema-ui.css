@@ -254,12 +254,18 @@ html[data-tv] [data-ui='item-actions'] :is([data-ui='item-action']:not([data-nam
   border-radius: inherit;
 }
 [data-page] :is([data-ui='poster-card'], [data-ui='wide-card'])[data-in-progress] :is([data-ui='poster-card-image'], [data-ui='wide-card-image']) > [data-ui='progress-bar'] {
-  inset-inline: var(--progress-inset);
+  /* Keep the track centred and shorter than the card, including older TV browsers. */
+  left: var(--progress-inset, 20%) !important;
+  right: var(--progress-inset, 20%) !important;
+  inset-inline: var(--progress-inset, 20%) !important;
+  width: auto !important;
   top: calc(100% + var(--progress-gap));
   bottom: auto;
 }
 [data-ui='progress-bar-fill'] {
-  background: var(--progress-color);
+  /* Keep card playback progress red, regardless of the seasonal player palette.
+     The inline width from the app is the actual watched percentage. */
+  background: #e50914 !important;
   border-radius: 9999px;
 }
 
