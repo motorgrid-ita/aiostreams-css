@@ -3945,9 +3945,10 @@ html.playing:has([data-ui='pause-screen'][data-visible] :is([data-ui='pause-logo
   }
 }
 
-/* Nascondi sempre i filtri senza risultati, anche con override del tema. */
-[data-ui="dialog"][data-name="versions"] [data-ui="versions-quick-filter"][data-empty]:not([aria-selected="true"]),
-[data-ui="dialog"][data-name="versions"] [data-ui="versions-quick-filter"][data-count="0"]:not([aria-selected="true"]) {
+/* Nascondi i filtri vuoti o non utilizzabili in tutte le disposizioni delle versioni. */
+[data-ui="versions-quick-filter"][data-empty],
+[data-ui="versions-quick-filter"][data-count="0"],
+[data-ui="versions-quick-filter"]:disabled {
   display: none !important;
 }
 
